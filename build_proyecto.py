@@ -24,6 +24,7 @@ PARTS = [
     ("REGLAS_NEGOCIO.md",    "parte-reglas",    "Parte 4 — Reglas de Negocio"),
     ("DIAGRAMA_CLASES.md",   "parte-diagrama",  "Parte 5 — Diagrama de Clases (UML)"),
     ("DIAGRAMA_ESTADOS.md",  "parte-estados",   "Parte 6 — Diagramas de Estados (UML)"),
+    ("DIAGRAMA_SECUENCIA.md","parte-secuencia", "Parte 7 — Diagramas de Secuencia (UML)"),
 ]
 LINK_MAP = {fn: f"#{anchor}" for fn, anchor, _ in PARTS}
 
@@ -33,7 +34,7 @@ HEADER = """# 📚 Proyecto — Sistema de Gestión Hospitalaria
 
 > ⚠️ **Documento generado automáticamente** por `build_proyecto.py`. **No lo edites a mano:**
 > modificá los archivos fuente (`VISION_Y_ALCANCE.md`, `HISTORIAS_USUARIO.md`,
-> `CASOS_DE_USO.md`, `REGLAS_NEGOCIO.md`, `DIAGRAMA_CLASES.md`, `DIAGRAMA_ESTADOS.md`) y regeneralo con `python build_proyecto.py`.
+> `CASOS_DE_USO.md`, `REGLAS_NEGOCIO.md`, `DIAGRAMA_CLASES.md`, `DIAGRAMA_ESTADOS.md`, `DIAGRAMA_SECUENCIA.md`) y regeneralo con `python build_proyecto.py`.
 
 Documento integral del proyecto: reúne en un solo lugar el marco estratégico, las historias de usuario, los casos de uso y las reglas de negocio. Cada parte conserva su contenido completo; las referencias cruzadas apuntan a las secciones internas de este documento. La guía técnica de desarrollo permanece aparte en `CLAUDE.md`.
 
@@ -45,6 +46,7 @@ Documento integral del proyecto: reúne en un solo lugar el marco estratégico, 
 4. [Parte 4 — Reglas de Negocio](#parte-reglas) — *las reglas en seco con su enforcement.*
 5. [Parte 5 — Diagrama de Clases (UML)](#parte-diagrama) — *la estructura del código: clases, herencia y relaciones.*
 6. [Parte 6 — Diagramas de Estados (UML)](#parte-estados) — *los ciclos de vida: estados de la cita y operatividad.*
+7. [Parte 7 — Diagramas de Secuencia (UML)](#parte-secuencia) — *los flujos dinámicos: cómo colaboran los objetos en el tiempo.*
 """
 
 

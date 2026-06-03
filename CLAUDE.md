@@ -79,6 +79,8 @@ DNI_Paciente,DNI_Medico,Numero_Sala,FechaHora,Costo,Estado,Observaciones
 - Validation field constraints live on the model (`Field(pattern=r'^\d{7,8}$')` for DNI, `@field_validator` for matrícula `^MP-\d{4,6}$`). Config goes in `model_config = ConfigDict(...)` (Pydantic 2.x idiom — NOT the deprecated `class Config`). Immutable value objects (e.g. `Matricula`) use `ConfigDict(frozen=True)`.
 - **Mutation validates.** Models set `validate_assignment=True`, so `cita.estado = ...` (and the `set_estado`/`set_observaciones`/`set_*` methods, which assign directly) re-run validation. Do NOT reach for `object.__setattr__` — that bypasses validation.
 - `HistoriaClinica` is auto-created with a `Paciente`, numbered `HC-{DNI}-{AÑO}`.
+- **Identity fields are immutable**, even though the model is mutable elsewhere: `dni`, `Sala.numero`, `Departamento.especialidad`, `HistoriaClinica.numero` and `Matricula` cannot be reassigned (reassigning raises). Non-identity fields stay mutable.
+- **Uniqueness + exclusive relationships are enforced on link.** A hospital rejects a second paciente/médico with a duplicate `dni` and a duplicate department name; re-adding the same paciente is idempotent. A paciente belongs to exactly one hospital and a médico to exactly one departamento — these invariants live in the `agregar_*` methods, not just the demo. `Departamento`/`Hospital` "operativo" checks require at least one sala (and a departamento-with-sala), respectively.
 
 ## Testing
 
@@ -89,7 +91,7 @@ python -m pytest tests/test_cita_manager.py::test_rechaza_fecha_pasada   # one t
 python -m pytest -k "especialidad"                       # by name substring
 ```
 
-Config lives in `pyproject.toml` (`[tool.pytest.ini_options]`); `pythonpath = ["."]` lets tests `import python_hospital.*` without installing. `tests/` covers entity validation, the five CitaManager business rules, and CSV round-trip; shared fixtures (`hospital`, `cardiologo`, `paciente`, `sala_cardio`, `manager`, `fecha_futura`) are in `tests/conftest.py`.
+Config lives in `pyproject.toml` (`[tool.pytest.ini_options]`); `pythonpath = ["."]` lets tests `import python_hospital.*` without installing. Four test files: `test_entidades.py` (entity validation), `test_cita_manager.py` (the five CitaManager business rules), `test_persistencia.py` (CSV round-trip), and `test_invariantes.py` (identity-field immutability, DNI/name uniqueness, exclusive relationships, `programar_cita` None-checks, "operativo" preconditions). Shared fixtures (`hospital`, `cardiologo`, `paciente`, `sala_cardio`, `sala_pediatria`, `manager`, `fecha_futura`) are in `tests/conftest.py`.
 
 Use relative dates (`datetime.now() ± timedelta`) in tests — never hardcode dates, or future-date validations silently rot (the original `main.py` had exactly this bug: hardcoded dates that drifted into the past, making the cost/specialty checks pass for the wrong reason).
 
