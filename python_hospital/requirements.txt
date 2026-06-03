@@ -1,0 +1,5 @@
+# Sistema de Gestión Hospitalaria - Dependencias Python
+# Python 3.8+
+
+# Dependencias externas
+pydantic>=2.0.0
